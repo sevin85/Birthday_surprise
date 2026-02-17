@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Special ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #2b1055, #1a1a2e);
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    text-align: center;
+    cursor: pointer;
+}
+
+/* ✨ Background Sparkles */
+.sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); opacity: 0; }
+    20% { opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+    animation: fadeIn 2s ease-in-out;
+}
+
+h1 {
+    font-size: 2.3rem;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    opacity: 0.8;
+    margin-bottom: 20px;
+}
+
+.countdown {
+    font-size: 2rem;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+/* ✨ Click messages – ظریف و بالا رونده */
+.message {
+    position: absolute;
+    color: white;
+    font-size: 1.6rem;
+    font-weight: 300;
+    font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+    pointer-events: none;
+    opacity: 0;
+    text-shadow: 0 0 5px white, 0 0 10px #ff4d6d;
+    transition: opacity 1.5s linear, transform 1.5s linear;
+}
+
+.message.show {
+    opacity: 1;
+    animation: floatUp 1.5s forwards;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0px); opacity: 1; }
+    100% { transform: translateY(-50px); opacity: 0; }
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Music -->
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1>🎂 This is just a tiny preview of your birthday ...</h1>
+    <p class="subtitle">March 13, 2007 — The world got lucky that day 💫</p>
+    <div class="countdown" id="countdown"></div>
+</div>
+
+<script>
+/* 🎂 Countdown */
+const birthday = new Date(2026, 2, 13, 0, 0, 0);
+
+function updateCountdown() {
+    const now = new Date();
+    const difference = birthday - now;
+
+    if (difference <= 0) {
+        document.getElementById("countdown").innerHTML =
+            "🎉 Happy Birthday Tahura ❤️ You deserve the universe.";
+        return;
+    }
+
+    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((difference / (1000 * 60)) % 60);
+    const seconds = Math.floor((difference / 1000) % 60);
+
+    document.getElementById("countdown").innerHTML =
+        `${days}d ${hours}h ${minutes}m ${seconds}s`;
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+/* 🎵 Play music on first click */
+const music = document.getElementById("bgMusic");
+music.pause();
+
+function startMusic() {
+    if (!music.playing) {
+        music.volume = 0;
+        music.play();
+        let volume = 0;
+        const fade = setInterval(() => {
+            if (volume < 0.5) {
+                volume += 0.02;
+                music.volume = volume;
+            } else {
+                clearInterval(fade);
+            }
+        }, 200);
+        music.playing = true;
+    }
+}
+
+/* ✨ Random Compliments + Sparkle on click */
+const compliments = [
+    "Beautiful ",
+    "Gorgeous ",
+    "Amazing ",
+    "Lovely ",
+    "Stunning ",
+    "Charming",
+    "Radiant",
+    "Magical",
+    "Sparky",
+    "Amazing",
+    "Fantastic",
+    "Hot",
+    "Cute",
+    "Breathtaking",
+    "Adorable",
+    "Attractive",
+    "Elegant",
+    "Angelic",
+    "Incredible",
+    "Perfect",
+    "Sweet",
+    "Special",
+    "Precious",
+    "Irresistible",
+    
+
+    
+];
+
+function createMessage(x, y) {
+    const msgDiv = document.createElement("div");
+    msgDiv.classList.add("message");
+
+    const randomMsg = compliments[Math.floor(Math.random() * compliments.length)];
+    msgDiv.innerHTML = randomMsg;
+
+    msgDiv.style.left = x + "px";
+    msgDiv.style.top = y + "px";
+
+    document.body.appendChild(msgDiv);
+
+    // نمایش و بالا رفتن آرام
+    setTimeout(() => { msgDiv.classList.add("show"); }, 10);
+
+    // حذف پیام بعد از انیمیشن
+    setTimeout(() => { msgDiv.remove(); }, 1600);
+
+    createSparkle(x, y);
+}
+
+/* ✨ Generate Sparkle */
+function createSparkle(x = null, y = null) {
+    const sparkle = document.createElement("div");
+    sparkle.classList.add("sparkle");
+
+    sparkle.style.left = (x !== null ? x : Math.random() * 100) + (x !== null ? "px" : "vw");
+    sparkle.style.top = (y !== null ? y : Math.random() * 100) + (y !== null ? "px" : "vh");
+
+    sparkle.style.animationDuration = (3 + Math.random() * 5) + "s";
+    sparkle.style.opacity = Math.random();
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => { sparkle.remove(); }, 8000);
+}
+
+/* 🌟 کلیک روی کل صفحه */
+document.body.addEventListener("click", function(e){
+    startMusic();
+    createMessage(e.clientX, e.clientY);
+});
+
+/* ✨ Continuous background sparkles */
+setInterval(() => { createSparkle(); }, 300);
+</script>
+
+</body>
+</html>
